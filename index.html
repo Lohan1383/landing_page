@@ -1,76 +1,1143 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
+  <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Landing Page</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+  <title>Outreach Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@100;200;300;400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    html { scroll-behavior: smooth; }
+    img { max-width: 100%; height: auto; }
+
+    @keyframes ethereal-bloom {
+      0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .bloom-in {
+      animation: ethereal-bloom 1.2s ease-out forwards;
+    }
+
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.3s; }
+    .stagger-3 { animation-delay: 0.5s; }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .header h1 {
+      color: #2d3748;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-actions {
+      margin-top: 15px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+    }
+
+    .btn-success {
+      background: #48bb78;
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #38a169;
+    }
+
+    .btn-danger {
+      background: #f56565;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #e53e3e;
+    }
+
+    .btn-warning {
+      background: #ed8936;
+      color: white;
+    }
+
+    .btn-warning:hover {
+      background: #dd6b20;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .stat-card h3 {
+      color: #718096;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .stat-card .value {
+      color: #2d3748;
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    .section {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    .section h2 {
+      color: #2d3748;
+      font-size: 20px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* OUTREACH TILES - ENHANCED */
+    .outreach-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .tile {
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+      border-radius: 16px;
+      padding: 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border: 2px solid #e2e8f0;
+      transition: all 0.3s ease;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .tile:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(102, 126, 234, 0.15);
+      border-color: #667eea;
+    }
+
+    .tile-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      color: white;
+    }
+
+    .tile-business-name {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      letter-spacing: -0.5px;
+    }
+
+    .tile-category {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(10px);
+    }
+
+    .tile-body {
+      padding: 20px;
+    }
+
+    .tile-info-grid {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tile-info-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: #f7fafc;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .tile-info-row:hover {
+      background: #edf2f7;
+      transform: translateX(3px);
+    }
+
+    .tile-info-icon {
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .tile-info-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tile-info-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #718096;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .tile-info-value {
+      font-size: 14px;
+      color: #2d3748;
+      font-weight: 500;
+      word-wrap: break-word;
+    }
+
+    .tile-info-value a {
+      color: #667eea;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .tile-info-value a:hover {
+      color: #764ba2;
+      text-decoration: underline;
+    }
+
+    /* SCORES SECTION - ALL 4 SCORES */
+    .tile-scores-section {
+      margin: 20px 0;
+      padding: 15px;
+      background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .tile-scores-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 15px;
+      color: #2d3748;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .tile-scores-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .tile-score-item {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: all 0.2s;
+    }
+
+    .tile-score-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .tile-score-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #718096;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .tile-score-value {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .tile-score-bar {
+      margin-top: 8px;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .tile-score-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.5s ease;
+    }
+
+    /* AI MESSAGE SECTION */
+    .tile-ai-message {
+      margin: 20px 0;
+      padding: 15px;
+      background: linear-gradient(135deg, #fef5e7 0%, #fdebd0 100%);
+      border-radius: 12px;
+      border: 2px solid #f39c12;
+    }
+
+    .tile-ai-message-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #d68910;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tile-ai-message-label i {
+      font-size: 16px;
+    }
+
+    .tile-ai-text {
+      color: #2d3748;
+      font-size: 14px;
+      line-height: 1.6;
+      padding: 12px;
+      background: white;
+      border-radius: 8px;
+      min-height: 80px;
+      border: 2px solid transparent;
+      transition: all 0.2s;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .tile-ai-text:focus {
+      outline: none;
+      border-color: #f39c12;
+      box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.1);
+    }
+
+    .tile-ai-text:empty:before {
+      content: "Edit AI message here...";
+      color: #a0aec0;
+    }
+
+    /* ACTION BUTTONS */
+    .tile-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .tile-action-btn {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: white;
+    }
+
+    .tile-action-btn i {
+      font-size: 16px;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+    }
+
+    .btn-call {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    }
+
+    .btn-call:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+    }
+
+    .btn-email {
+      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    }
+
+    .btn-email:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+    }
+
+    .btn-appointment {
+      background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+    }
+
+    .btn-appointment:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(155, 89, 182, 0.4);
+    }
+
+    /* STATUS BADGE */
+    .tile-status-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: rgba(255,255,255,0.3);
+      color: white;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    /* TEST BUTTON IN TILE */
+    .tile-test-btn {
+      width: 100%;
+      margin-top: 15px;
+      padding: 12px;
+      background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tile-test-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(72, 187, 120, 0.4);
+    }
+
+    /* LOADING STATE */
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #718096;
+    }
+
+    .spinner {
+      border: 3px solid #e2e8f0;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* ALERTS */
+    .alert {
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .alert-success {
+      background: #c6f6d5;
+      color: #22543d;
+      border-left: 4px solid #48bb78;
+    }
+
+    .alert-error {
+      background: #fed7d7;
+      color: #742a2a;
+      border-left: 4px solid #f56565;
+    }
+
+    /* EMPTY STATE */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #a0aec0;
+    }
+
+    .empty-state-icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #2d3748;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .outreach-tiles {
+        grid-template-columns: 1fr;
+      }
+
+      .tile-scores-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tile-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <div class="logo">
-      This is the LOGO
-    </div>
-
-    <ul>
-      <li><a href="#">interesting one</a></li>
-      <li><a href="#">interesting two</a></li>
-      <li><a href="#">interesting three</a></li>
-    </ul>
-  </header>
-
-  <div class="hero-section">
-    <div class="hero-text">
-      <h1>This website is awesome</h1>
-      <p>This website has some subtext that goes here under the main title. It's a smaller font and the color is lower contrast</p>
-      <button>Sign up</button>
-    </div>
-    <img src="https://placehold.co/520x238" alt="" class="hero-image">
-  </div>
-
-  <div class="main-section">
-    <div class="main-title">This is important</div>
-    <div class="main-content">
-      <div>
-        <img src="https://placehold.co/200x200" alt="">
-        <figcaption>This is text below image one</figcaption>
-      </div>
-      <div>
-        <img src="https://placehold.co/200x200" alt="">
-        <figcaption>This is text below image two</figcaption>
-      </div>
-      <div>
-        <img src="https://placehold.co/200x200" alt="">
-        <figcaption>This is text below image three</figcaption>
-      </div>
-      <div>
-        <img src="https://placehold.co/200x200" alt="">
-        <figcaption>This is text below image four</figcaption>
+  <div class="container">
+    <div class="header bloom-in">
+      <h1>🚀 Outreach Dashboard</h1>
+      <div class="header-actions">
+        <button class="btn btn-success" onclick="showAddLeadForm()">
+          <i class="fas fa-plus"></i> Add Lead
+        </button>
+        <button class="btn btn-warning" id="batchBtn" onclick="batchTestAll()">
+          <i class="fas fa-bolt"></i> Test All Untested
+        </button>
+        <button class="btn btn-primary" onclick="refreshData()">
+          <i class="fas fa-sync"></i> Refresh
+        </button>
       </div>
     </div>
-  </div>
 
-  <div class="quotation-section">
-    <p class="quote">Hold your ground, hold your ground! Sons of Gondor, of Rohan, my brothers! I see in your eyes the same fear that would take the heart of me. A day may come when the courage of men fails, when we forsake our friends and break all bonds of fellowship, but it is not this day. An hour of wolves and shattered shields, when the age of men comes crashing down! But it is not this day! This day we fight! By all that you hold dear on this good Earth, I bid you *stand, Men of the West!*</p>
-    <p class="author"> - Aragorn, son of Arathorn, and called Elessar, the Elfstone, Dúnadan, the heir of Isildur Elendil's son of Gondor </p>
-  </div>
-
-
-  <div class="ad">
-    <div class="ad-box">
-      <div>
-        <h3>Call to action! It's time!</h3>
-        <p>Sign up for out product by clicking that button right over there!</p>
+    <div class="stats bloom-in stagger-1">
+      <div class="stat-card">
+        <h3>Total Leads</h3>
+        <div class="value" id="totalLeads">0</div>
       </div>
-      <button>Sign up</button>
+      <div class="stat-card">
+        <h3>Tested</h3>
+        <div class="value" id="testedLeads">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Untested</h3>
+        <div class="value" id="untestedLeads">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Avg Performance</h3>
+        <div class="value" id="avgPerformance">0</div>
+      </div>
+    </div>
+
+    <div class="section bloom-in stagger-2">
+      <h2><i class="fas fa-bullseye"></i> Outreach Leads</h2>
+      <div id="leadsContainer">
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Loading leads...</p>
+        </div>
+      </div>
     </div>
   </div>
 
-  <footer>
-    <p>Copyright © Skycral Project 2024</p>
-  </footer>
+  <script>
+    let leadsData = [];
+
+    // Helper function to escape HTML
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    window.onload = function() {
+      loadLeads();
+    };
+
+    function loadLeads() {
+      document.getElementById('leadsContainer').innerHTML = '<div class="loading"><div class="spinner"></div><p>Loading leads...</p></div>';
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.error) {
+            showError(result.error);
+            return;
+          }
+
+          leadsData = result.leads || [];
+          renderLeads();
+          updateStats();
+        })
+        .withFailureHandler(showError)
+        .getLeadsData();
+    }
+
+    function renderLeads() {
+      const container = document.getElementById('leadsContainer');
+
+      if (leadsData.length === 0) {
+        container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📋</div><h3>No leads yet</h3><p>Click "Add Lead" to get started</p></div>';
+        return;
+      }
+
+      const tilesContainer = document.createElement('div');
+      tilesContainer.className = 'outreach-tiles';
+
+      leadsData.forEach(lead => {
+        const tile = createLeadTile(lead);
+        tilesContainer.appendChild(tile);
+      });
+
+      container.innerHTML = '';
+      container.appendChild(tilesContainer);
+    }
+
+    function createLeadTile(lead) {
+      const tile = document.createElement('div');
+      tile.className = 'tile bloom-in';
+
+      // Header
+      const header = document.createElement('div');
+      header.className = 'tile-header';
+
+      const statusBadge = document.createElement('div');
+      statusBadge.className = 'tile-status-badge';
+      statusBadge.textContent = lead.status || 'New';
+
+      const businessName = document.createElement('div');
+      businessName.className = 'tile-business-name';
+      businessName.textContent = lead.businessName || 'Unnamed Business';
+
+      const category = document.createElement('span');
+      category.className = 'tile-category';
+      category.textContent = lead.category || 'Other';
+
+      header.appendChild(statusBadge);
+      header.appendChild(businessName);
+      header.appendChild(category);
+
+      // Body
+      const body = document.createElement('div');
+      body.className = 'tile-body';
+
+      // Info grid
+      const infoGrid = document.createElement('div');
+      infoGrid.className = 'tile-info-grid';
+
+      if (lead.cellNumber) {
+        infoGrid.appendChild(createInfoRow('fas fa-phone', 'Phone', lead.cellNumber));
+      }
+
+      if (lead.website) {
+        const websiteRow = createInfoRow('fas fa-globe', 'Website', '');
+        const link = document.createElement('a');
+        link.href = lead.website;
+        link.target = '_blank';
+        link.textContent = lead.website;
+        websiteRow.querySelector('.tile-info-value').appendChild(link);
+        infoGrid.appendChild(websiteRow);
+      }
+
+      if (lead.address) {
+        infoGrid.appendChild(createInfoRow('fas fa-map-marker-alt', 'Address', lead.address));
+      }
+
+      body.appendChild(infoGrid);
+
+      // Scores or Test button
+      if (lead.isTested) {
+        body.appendChild(createScoresSection(lead));
+        body.appendChild(createAISection(lead));
+        body.appendChild(createActionsSection(lead));
+      } else {
+        const testBtn = document.createElement('button');
+        testBtn.className = 'tile-test-btn';
+        testBtn.innerHTML = '<i class="fas fa-flask"></i> Test Website Performance';
+        testBtn.onclick = function() { testWebsite(lead.id); };
+        body.appendChild(testBtn);
+      }
+
+      tile.appendChild(header);
+      tile.appendChild(body);
+
+      return tile;
+    }
+
+    function createInfoRow(icon, label, value) {
+      const row = document.createElement('div');
+      row.className = 'tile-info-row';
+
+      const iconDiv = document.createElement('div');
+      iconDiv.className = 'tile-info-icon';
+      iconDiv.innerHTML = '<i class="' + icon + '"></i>';
+
+      const content = document.createElement('div');
+      content.className = 'tile-info-content';
+
+      const labelDiv = document.createElement('div');
+      labelDiv.className = 'tile-info-label';
+      labelDiv.textContent = label;
+
+      const valueDiv = document.createElement('div');
+      valueDiv.className = 'tile-info-value';
+      valueDiv.textContent = value;
+
+      content.appendChild(labelDiv);
+      content.appendChild(valueDiv);
+
+      row.appendChild(iconDiv);
+      row.appendChild(content);
+
+      return row;
+    }
+
+    function createScoresSection(lead) {
+      const section = document.createElement('div');
+      section.className = 'tile-scores-section';
+
+      const header = document.createElement('div');
+      header.className = 'tile-scores-header';
+      header.innerHTML = '<i class="fas fa-chart-line"></i><span>Performance Scores</span>';
+
+      const grid = document.createElement('div');
+      grid.className = 'tile-scores-grid';
+
+      grid.appendChild(createScoreItem('Performance', lead.performance || 0));
+      grid.appendChild(createScoreItem('Best Practices', lead.bestPractices || 0));
+      grid.appendChild(createScoreItem('Accessibility', lead.accessibility || 0));
+      grid.appendChild(createScoreItem('SEO', lead.seo || 0));
+
+      section.appendChild(header);
+      section.appendChild(grid);
+
+      return section;
+    }
+
+    function createScoreItem(label, score) {
+      const item = document.createElement('div');
+      item.className = 'tile-score-item';
+
+      const labelDiv = document.createElement('div');
+      labelDiv.className = 'tile-score-label';
+      labelDiv.textContent = label;
+
+      const valueDiv = document.createElement('div');
+      valueDiv.className = 'tile-score-value';
+      valueDiv.textContent = score;
+      valueDiv.style.color = getScoreColor(score);
+
+      const bar = document.createElement('div');
+      bar.className = 'tile-score-bar';
+
+      const fill = document.createElement('div');
+      fill.className = 'tile-score-bar-fill';
+      fill.style.width = score + '%';
+      fill.style.background = getScoreColor(score);
+
+      bar.appendChild(fill);
+
+      item.appendChild(labelDiv);
+      item.appendChild(valueDiv);
+      item.appendChild(bar);
+
+      return item;
+    }
+
+    function createAISection(lead) {
+      const section = document.createElement('div');
+      section.className = 'tile-ai-message';
+
+      const label = document.createElement('div');
+      label.className = 'tile-ai-message-label';
+      label.innerHTML = '<i class="fas fa-robot"></i> AI Analysis';
+
+      const text = document.createElement('div');
+      text.className = 'tile-ai-text';
+      text.contentEditable = true;
+      text.id = 'ai-text-' + lead.id;
+
+      // Clean and set AI message - remove ** markdown
+      const aiMessage = (lead.summary || 'No AI analysis yet. Test the website to generate insights.').replace(/\*\*/g, '');
+      text.textContent = aiMessage;
+
+      text.onblur = function() { saveAIMessage(lead.id); };
+
+      section.appendChild(label);
+      section.appendChild(text);
+
+      return section;
+    }
+
+    function createActionsSection(lead) {
+      const section = document.createElement('div');
+      section.className = 'tile-actions';
+
+      // WhatsApp button
+      const whatsappBtn = document.createElement('button');
+      whatsappBtn.className = 'tile-action-btn btn-whatsapp';
+      whatsappBtn.innerHTML = '<i class="fab fa-whatsapp"></i><span>WhatsApp</span>';
+      whatsappBtn.onclick = function() { openWhatsApp(lead.cellNumber, lead.id); };
+
+      // Call button
+      const callBtn = document.createElement('button');
+      callBtn.className = 'tile-action-btn btn-call';
+      callBtn.innerHTML = '<i class="fas fa-phone"></i><span>Call</span>';
+      callBtn.onclick = function() { makeCall(lead.cellNumber); };
+
+      // Email button
+      const emailBtn = document.createElement('button');
+      emailBtn.className = 'tile-action-btn btn-email';
+      emailBtn.innerHTML = '<i class="fas fa-envelope"></i><span>Email</span>';
+      emailBtn.onclick = function() { sendEmail(lead.businessName); };
+
+      // Appointment button
+      const appointmentBtn = document.createElement('button');
+      appointmentBtn.className = 'tile-action-btn btn-appointment';
+      appointmentBtn.innerHTML = '<i class="fas fa-calendar"></i><span>Schedule</span>';
+      appointmentBtn.onclick = function() { scheduleAppointment(lead.businessName); };
+
+      section.appendChild(whatsappBtn);
+      section.appendChild(callBtn);
+      section.appendChild(emailBtn);
+      section.appendChild(appointmentBtn);
+
+      return section;
+    }
+
+    function getScoreColor(score) {
+      if (!score || score === 0) return '#718096';
+      if (score >= 90) return '#48bb78';
+      if (score >= 50) return '#ed8936';
+      return '#f56565';
+    }
+
+    function updateStats() {
+      const total = leadsData.length;
+      const tested = leadsData.filter(l => l.isTested).length;
+      const untested = total - tested;
+
+      const testedLeads = leadsData.filter(l => l.isTested && l.performance > 0);
+      const avgPerf = testedLeads.length > 0
+        ? Math.round(testedLeads.reduce((sum, l) => sum + l.performance, 0) / testedLeads.length)
+        : 0;
+
+      document.getElementById('totalLeads').textContent = total;
+      document.getElementById('testedLeads').textContent = tested;
+      document.getElementById('untestedLeads').textContent = untested;
+      document.getElementById('avgPerformance').textContent = avgPerf;
+    }
+
+    function testWebsite(leadId) {
+      showSuccess('Testing website... This may take 30-60 seconds');
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success) {
+            showSuccess('Website tested successfully!');
+            loadLeads();
+          } else {
+            showError(result.error || 'Test failed');
+          }
+        })
+        .withFailureHandler(showError)
+        .testWebsite(leadId);
+    }
+
+    function batchTestAll() {
+      const btn = document.getElementById('batchBtn');
+      const originalText = btn.innerHTML;
+
+      btn.disabled = true;
+      btn.innerHTML = '⏳ Testing...';
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+
+          if (result.success) {
+            showSuccess(result.message);
+            loadLeads();
+          } else {
+            showError(result.error);
+          }
+        })
+        .withFailureHandler(function(error) {
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+          showError(error);
+        })
+        .batchTestAllUntested();
+    }
+
+    function showAddLeadForm() {
+      const modal = document.createElement('div');
+      modal.style.cssText = 'position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000;';
+
+      const modalContent = document.createElement('div');
+      modalContent.style.cssText = 'background: white; border-radius: 12px; padding: 30px; max-width: 500px; width: 90%;';
+
+      modalContent.innerHTML = '<h3 style="margin-bottom: 20px; color: #2d3748;">Add New Lead</h3>' +
+        '<div class="form-group"><label>Business Name *</label><input type="text" id="newBusinessName" placeholder="e.g., ABC Transport"></div>' +
+        '<div class="form-group"><label>Cell Number</label><input type="text" id="newCellNumber" placeholder="e.g., +27 123 456 7890"></div>' +
+        '<div class="form-group"><label>Website *</label><input type="text" id="newWebsite" placeholder="e.g., https://example.com"></div>' +
+        '<div class="form-group"><label>Address</label><input type="text" id="newAddress" placeholder="e.g., 123 Main St, City"></div>' +
+        '<div class="form-group"><label>Category</label><select id="newCategory"><option value="Transport">Transport</option><option value="Logistics">Logistics</option><option value="Construction">Construction</option><option value="Manufacturing">Manufacturing</option><option value="Other">Other</option></select></div>' +
+        '<div style="display: flex; gap: 10px; margin-top: 20px;"><button class="btn btn-success" onclick="submitNewLead()">Add Lead</button><button class="btn btn-danger" onclick="closeModal()">Cancel</button></div>';
+
+      modal.appendChild(modalContent);
+      document.body.appendChild(modal);
+      window.currentModal = modal;
+    }
+
+    function closeModal() {
+      if (window.currentModal) {
+        window.currentModal.remove();
+        window.currentModal = null;
+      }
+    }
+
+    function submitNewLead() {
+      const businessName = document.getElementById('newBusinessName').value.trim();
+      const cellNumber = document.getElementById('newCellNumber').value.trim();
+      const website = document.getElementById('newWebsite').value.trim();
+      const address = document.getElementById('newAddress').value.trim();
+      const category = document.getElementById('newCategory').value;
+
+      if (!businessName || !website) {
+        showError('Business Name and Website are required');
+        return;
+      }
+
+      const leadData = {
+        businessName: businessName,
+        cellNumber: cellNumber,
+        website: website,
+        address: address,
+        category: category
+      };
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success) {
+            showSuccess(result.message);
+            loadLeads();
+            closeModal();
+          } else {
+            showError(result.error);
+          }
+        })
+        .withFailureHandler(showError)
+        .addNewLead(leadData);
+    }
+
+    function deleteLead(leadId) {
+      if (!confirm('Are you sure you want to delete this lead?')) {
+        return;
+      }
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success) {
+            showSuccess('Lead deleted successfully');
+            loadLeads();
+          } else {
+            showError(result.error);
+          }
+        })
+        .withFailureHandler(showError)
+        .deleteLead(leadId);
+    }
+
+    function saveAIMessage(leadId) {
+      const aiText = document.getElementById('ai-text-' + leadId).innerText;
+      showSuccess('AI message updated (in memory only)');
+    }
+
+    function openWhatsApp(phone, leadId) {
+      if (!phone) {
+        showError('No phone number available');
+        return;
+      }
+
+      const aiText = document.getElementById('ai-text-' + leadId).innerText;
+      const message = encodeURIComponent(aiText);
+      const cleanPhone = phone.replace(/\D/g, '');
+
+      window.open('https://wa.me/' + cleanPhone + '?text=' + message, '_blank');
+    }
+
+    function makeCall(phone) {
+      if (!phone) {
+        showError('No phone number available');
+        return;
+      }
+      window.location.href = 'tel:' + phone;
+    }
+
+    function sendEmail(businessName) {
+      const subject = encodeURIComponent('Website Performance Analysis - ' + businessName);
+      window.location.href = 'mailto:?subject=' + subject;
+    }
+
+    function scheduleAppointment(businessName) {
+      showSuccess('Opening calendar for ' + businessName + '... (integrate with your calendar system)');
+    }
+
+    function refreshData() {
+      showSuccess('Refreshing data...');
+      loadLeads();
+    }
+
+    function showSuccess(message) {
+      const alert = document.createElement('div');
+      alert.className = 'alert alert-success';
+      alert.textContent = '✅ ' + message;
+      alert.style.position = 'fixed';
+      alert.style.top = '20px';
+      alert.style.right = '20px';
+      alert.style.zIndex = '1000';
+      alert.style.minWidth = '300px';
+
+      document.body.appendChild(alert);
+
+      setTimeout(function() {
+        alert.remove();
+      }, 3000);
+    }
+
+    function showError(message) {
+      const alert = document.createElement('div');
+      alert.className = 'alert alert-error';
+      alert.textContent = '❌ ' + message;
+      alert.style.position = 'fixed';
+      alert.style.top = '20px';
+      alert.style.right = '20px';
+      alert.style.zIndex = '1000';
+      alert.style.minWidth = '300px';
+
+      document.body.appendChild(alert);
+
+      setTimeout(function() {
+        alert.remove();
+      }, 5000);
+    }
+  </script>
 </body>
 </html>
